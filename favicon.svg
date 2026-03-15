@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Body -->
+  <circle cx="32" cy="34" r="22" fill="#fff"/>
+  <!-- Left arm/scarf -->
+  <polygon points="6,28 14,22 18,32 10,36" fill="#4a5aff"/>
+  <!-- Right arm/scarf -->
+  <polygon points="58,28 50,22 46,32 54,36" fill="#4a5aff"/>
+  <!-- Mask -->
+  <rect x="10" y="28" width="44" height="14" rx="7" fill="#4a5aff"/>
+  <!-- Left eye -->
+  <polygon points="24,35 27,30 30,35 27,40" fill="#fff"/>
+  <!-- Right eye -->
+  <polygon points="34,35 37,30 40,35 37,40" fill="#fff"/>
+  <!-- Smile -->
+  <path d="M28,42 Q32,46 36,42" fill="none" stroke="#8090ff" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

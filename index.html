@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Dili Ninja Game</title>
+    <meta name="description" content="A Doodle Jump-style vertical platformer. Bounce your ninja higher and higher!">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Score HUD -->
+    <div id="scoreHud">
+        <div id="hudUsername" class="hud-username"></div>
+        <div id="scoreValue">0</div>
+    </div>
+
+    <!-- Mute Button -->
+    <button id="muteBtn" class="icon-btn" aria-label="Toggle Sound">🔊</button>
+
+    <!-- Theme Toggle Button -->
+    <button id="themeBtn" class="icon-btn" style="right: 74px;" aria-label="Toggle Theme">☀️</button>
+
+    <!-- Username Registration Screen -->
+    <div id="usernameScreen" class="overlay hidden">
+        <div class="overlay-content">
+            <h1 class="game-title">DILI<br><span>NINJA</span></h1>
+            <p class="subtitle">Enter your name</p>
+            <div class="username-form">
+                <div class="input-wrapper">
+                    <input type="text" id="usernameInput" class="username-input" placeholder="Enter username..."
+                        maxlength="32" autocomplete="off" spellcheck="false">
+                    <span id="usernameStatus" class="username-status"></span>
+                </div>
+                <p id="usernameError" class="username-error"></p>
+                <button id="usernameSubmitBtn" class="glow-btn" disabled>ENTER</button>
+            </div>
+            <p class="hint">2-32 chars • Letters, numbers, _ and .</p>
+        </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="startScreen" class="overlay hidden">
+        <div class="overlay-content">
+            <h1 class="game-title">DILI<br><span>NINJA</span></h1>
+            <p class="subtitle">Jump higher and higher!</p>
+            <p id="welcomeUser" class="welcome-user"></p>
+            <canvas id="characterPreview" width="160" height="160"></canvas>
+            <button id="startBtn" class="glow-btn">▶ PLAY</button>
+            <button id="leaderboardBtnStart" class="glow-btn leaders-btn">🏆 LEADERS</button>
+            <p class="hint">← → / A D / Tilt to move</p>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="overlay hidden">
+        <div class="overlay-content">
+            <h1 class="gameover-title">GAME OVER</h1>
+            <div class="score-boxes">
+                <div class="final-score-box">
+                    <p class="final-label">SCORE</p>
+                    <p id="finalScore" class="final-value">0</p>
+                </div>
+                <div class="final-score-box">
+                    <p class="final-label">BEST</p>
+                    <p id="bestScore" class="final-value">0</p>
+                </div>
+            </div>
+            <button id="restartBtn" class="glow-btn">↻ AGAIN</button>
+            <button id="leaderboardBtnGameOver" class="glow-btn leaders-btn">🏆 LEADERS</button>
+        </div>
+    </div>
+
+    <!-- Leaderboard Screen -->
+    <div id="leaderboardScreen" class="overlay hidden">
+        <div class="overlay-content leaderboard-content">
+            <h1 class="leaderboard-title">🏆 LEADERBOARD</h1>
+            <div id="leaderboardList" class="leaderboard-list">
+                <p class="leaderboard-loading">Loading...</p>
+            </div>
+            <div id="playerRankSection" class="player-rank-section hidden">
+                <div class="player-rank-divider"></div>
+                <div id="playerRankRow" class="leaderboard-row player-row"></div>
+            </div>
+            <button id="leaderboardBackBtn" class="glow-btn leaders-btn">← BACK</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK (compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
